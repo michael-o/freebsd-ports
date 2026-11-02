@@ -21,11 +21,7 @@ EXPIRATION_DATE=2026-12-31
 OPTIONS_DEFINE=	DOCS EXAMPLES
 
 RUN_DEPENDS=	p5-URI>=0:net/p5-URI
-.if ${WITH_SUBVERSION_VER:U} == LTS
-RUN_DEPENDS+=	svn:devel/subversion-lts
-.else
 RUN_DEPENDS+=	svn:devel/subversion
-.endif
 
 USES=		perl5
 

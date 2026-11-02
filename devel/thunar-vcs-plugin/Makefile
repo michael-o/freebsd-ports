@@ -1,6 +1,6 @@
 PORTNAME=	thunar-vcs-plugin
 PORTVERSION=	0.4.0
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	devel xfce
 MASTER_SITES=	XFCE/thunar-plugins
 DIST_SUBDIR=	xfce4
@@ -26,11 +26,7 @@ GIT_MESON_ENABLED=	git
 
 NLS_USES=		gettext-runtime
 
-.if ${WITH_SUBVERSION_VER:U} == LTS
-SUBVERSION_LIB_DEPENDS=		libsvn_client-1.so:devel/subversion-lts
-.else
 SUBVERSION_LIB_DEPENDS=		libsvn_client-1.so:devel/subversion
-.endif
 SUBVERSION_LIB_DEPENDS+=	libapr-1.so:devel/apr1
 SUBVERSION_MESON_ENABLED=	svn
 

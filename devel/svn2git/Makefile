@@ -1,6 +1,6 @@
 PORTNAME=	svn2git
 DISTVERSION=	1.0.20
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	devel kde
 
 MAINTAINER=	uzsolt@FreeBSD.org
@@ -14,13 +14,8 @@ LIB_DEPENDS=	libapr-1.so:devel/apr1
 RUN_DEPENDS=	git:devel/git \
 		p5-Term-ReadKey>=0:devel/p5-Term-ReadKey
 
-.if ${WITH_SUBVERSION_VER:U} == LTS
-LIB_DEPENDS=	libsvn_client-1.so:devel/subversion-lts
-RUN_DEPENDS=	p5-subversion-lts>=0:devel/p5-subversion
-.else
 LIB_DEPENDS+=	libsvn_client-1.so:devel/subversion
 RUN_DEPENDS=	p5-subversion>=0:devel/p5-subversion
-.endif
 
 USES=		compiler:c++11-lang qmake qt:6
 USE_GITHUB=	yes

@@ -6,8 +6,7 @@ WWW=		https://subversion.apache.org/
 
 USES+=		compiler:c11 ruby
 
-PORTREVISION_LATEST=	0
-PORTREVISION_LTS=		4
+PORTREVISION=	1
 
 .include "${.CURDIR}/../../devel/subversion/Makefile.addons"
 

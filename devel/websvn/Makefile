@@ -1,5 +1,6 @@
 PORTNAME=	websvn
 PORTVERSION=	2.9.0
+PORTREVISION=	1
 CATEGORIES=	devel www
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
 
@@ -10,11 +11,7 @@ WWW=		https://websvnphp.github.io/
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/license.txt
 
-.if ${WITH_SUBVERSION_VER:U} == LTS
-RUN_DEPENDS=	subversion-lts>0:devel/subversion-lts
-.else
 RUN_DEPENDS=	subversion>0:devel/subversion
-.endif
 RUN_DEPENDS+=	${LOCALBASE}/bin/composer:devel/php-composer@${PHP_FLAVOR}
 
 USES=		php:web,flavors cpe

@@ -7,8 +7,7 @@ WWW=		https://subversion.apache.org/
 USES=		perl5
 USE_PERL5=	build run
 
-PORTREVISION_LATEST=	0
-PORTREVISION_LTS=		3
+PORTREVISION=	1
 
 MAKE_JOBS_UNSAFE=	yes
 
