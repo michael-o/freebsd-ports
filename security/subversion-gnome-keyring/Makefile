@@ -8,8 +8,7 @@ WWW=		https://subversion.apache.org/
 USES=		gnome
 USE_GNOME=	glib20
 
-PORTREVISION_LATEST=	0
-PORTREVISION_LTS=		2
+PORTREVISION=	1
 
 .include "${.CURDIR}/../../devel/subversion/Makefile.addons"
 

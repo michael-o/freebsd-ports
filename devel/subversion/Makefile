@@ -4,8 +4,6 @@ MAINTAINER=	michaelo@apache.org
 COMMENT=	Apache Subversion is a full-featured version control system
 WWW=		https://subversion.apache.org/
 
-CONFLICTS_INSTALL=	subversion-lts
-
 USE_RC_SUBR=	svnserve
 
 PORTDOCS=	BUGS CHANGES COMMITTERS INSTALL README

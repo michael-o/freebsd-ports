@@ -31,7 +31,7 @@ do-test:
 	${WRKSRC}/tests/tests.sh
 
 # maintainer section:
-# require: devel/subversion-lts or devel/subversion
+# require: devel/subversion
 SVNROOT?=	https://svn.code.sf.net/p/porttree/code/trunk
 gen-dist:
 	${MKDIR} ${WRKDIR}

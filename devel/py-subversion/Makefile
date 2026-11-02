@@ -12,15 +12,11 @@ USE_PYTHON=	flavors py3kplist
 # There is bug in python bindings Makefile
 MAKE_JOBS_UNSAFE=yes
 
-PORTREVISION_LATEST=	0
-PORTREVISION_LTS=		4
+PORTREVISION=	1
 
 .include "${.CURDIR}/../../devel/subversion/Makefile.addons"
 
 CATEGORIES+=	python
-.if ${WITH_SUBVERSION_VER:U} == LTS
-EXTRA_PATCHES+=	${PATCHDIR}/extra-patch-check-swig-py314
-.endif
 
 CONFIGURE_ARGS+=	--with-swig-python=${PYTHON_CMD} \
 			--without-swig-perl \

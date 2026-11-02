@@ -6,8 +6,7 @@ WWW=		https://subversion.apache.org/
 
 USES=		java:build
 
-PORTREVISION_LATEST=	0
-PORTREVISION_LTS=		9
+PORTREVISION=	1
 
 .include "${.CURDIR}/../../devel/subversion/Makefile.addons"
 

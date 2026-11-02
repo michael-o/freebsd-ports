@@ -1,6 +1,6 @@
 PORTNAME=	Plagger
 PORTVERSION=	0.7.17
-PORTREVISION=	6
+PORTREVISION=	7
 CATEGORIES=	textproc perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:MIYAGAWA
@@ -141,11 +141,7 @@ COOKIESHARING_BUILD_RUN_DEPENDS=	p5-HTTP-Cookies-Mozilla>=0:www/p5-HTTP-Cookies-
 
 CUSFEEDMIXI_BUILD_RUN_DEPENDS=	p5-WWW-Mixi>=0:www/p5-WWW-Mixi
 
-.if ${WITH_SUBVERSION_VER:U} == LTS
-CUSTOMSVNLOG_BUILD_RUN_DEPENDS=	p5-subversion-lts>=0:devel/p5-subversion
-.else
 CUSTOMSVNLOG_BUILD_RUN_DEPENDS=	p5-subversion>=0:devel/p5-subversion
-.endif
 
 EMOTICON_BUILD_RUN_DEPENDS=	p5-Text-Emoticon>=0:textproc/p5-Text-Emoticon
 

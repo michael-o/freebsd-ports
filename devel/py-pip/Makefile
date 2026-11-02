@@ -31,11 +31,7 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}freezegun>=0:devel/py-freezegun@${PY_FLAVOR
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR} \
 		hg:devel/mercurial \
 		git:devel/git
-.if ${WITH_SUBVERSION_VER:U} == LTS
-TEST_DEPENDS+=	svn:devel/subversion-lts
-.else
 TEST_DEPENDS+=	svn:devel/subversion
-.endif
 
 USES=		cpe python shebangfix
 CPE_VENDOR=	pypa

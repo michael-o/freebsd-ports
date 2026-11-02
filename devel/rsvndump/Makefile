@@ -1,6 +1,6 @@
 PORTNAME=	rsvndump
 DISTVERSION=	0.6.2
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	devel
 MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}/${PORTNAME}-${DISTVERSION}
 
@@ -14,11 +14,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 LIB_DEPENDS=	libapr-1.so:devel/apr1 \
 		libexpat.so:textproc/expat2 \
 		libgdbm.so:databases/gdbm
-.if ${WITH_SUBVERSION_VER:U} == LTS
-LIB_DEPENDS+=	libsvn_client-1.so:devel/subversion-lts
-.else
 LIB_DEPENDS+=	libsvn_client-1.so:devel/subversion
-.endif
 
 USES=		bdb:18 gmake
 
