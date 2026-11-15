@@ -55,7 +55,7 @@ PLIST_SUB=		ABI=${ABIFLAGS} \
 			XYZDOT=${DISTVERSION:C/[a-z].*//} \
 			OSMAJOR=${OSVERSION:C/([0-9]*)[0-9]{5}/\1/}		# For plat-freebsd* in pkg-plist. https://bugs.python.org/issue19554
 
-OPTIONS_DEFINE=		DEBUG IPV6 LIBMPDEC LTO NLS PYMALLOC
+OPTIONS_DEFINE=		DEBUG IPV6 LIBMPDEC LTO NLS PYMALLOC TEST
 OPTIONS_DEFAULT=	LIBMPDEC LTO PYMALLOC
 OPTIONS_EXCLUDE_powerpc64=	LTO
 OPTIONS_EXCLUDE_riscv64=	LTO
@@ -67,6 +67,7 @@ LIBMPDEC_DESC=		Use libmpdec from ports instead of bundled version
 LTO_DESC=		Use Link-Time Optimization with -flto=thin
 NLS_DESC=		Enable gettext support for the locale module
 PYMALLOC_DESC=		Enable specialized mallocs
+TEST_DESC=		Build/install the CPython test modules
 
 HASH_DESC=		Hash Algorithm (PEP-456)
 FNV_DESC=		Modified Fowler-Noll-Vo Algorithm
@@ -82,6 +83,8 @@ LIBMPDEC_CONFIGURE_ON=	--with-system-libmpdec
 LIBMPDEC_LIB_DEPENDS=	libmpdec.so:math/mpdecimal
 
 LTO_CONFIGURE_ON=	--with-lto=full
+
+TEST_CONFIGURE_ENABLE=	test-modules
 
 # Use CPPFLAGS over CFLAGS due to -I ordering, causing elementtree and pyexpat
 # to break in Python 2.7, or preprocessor complaints in Python >= 3.3
@@ -180,7 +183,7 @@ sigstore-verify: ${_sigstorebundle} checksum
 		--cert-oidc-issuer https://github.com/login/oauth \
 		${DISTDIR}/${DIST_SUBDIR}/${DISTFILES}
 
-pre-test:
+pre-test-TEST-on:
 	@${ECHO_CMD} "=== NOTE: the py315-* gdbm, sqlite3, tkinter modules must be rebuilt before the test ==="
 .if empty(PORT_OPTIONS:MIPV6)
 	@${ECHO_CMD} "=== NOTE: Some asynch tests require IPV6 support enabled, expect some test failures ==="
@@ -189,6 +192,10 @@ pre-test:
 	@${ECHO_CMD} "=== NOTE: Some tests depend on PYMALLOC option enabled, expect some test failures ==="
 .endif
 	sleep 5
+
+pre-test-TEST-off:
+	@${ECHO_MSG} "===>  TEST must be enabled to run the self-test suite; run 'make config' and enable it"
+	@${FALSE}
 
 post-clean:
 	@${RM} ${_sigstorebundle}
