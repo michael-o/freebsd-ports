@@ -38,8 +38,6 @@ CONFIGURE_ENV+=		OPT="" # Null out OPT to respect user CFLAGS and remove optimiz
 
 INSTALL_TARGET=		altinstall						# Don't want cloberring of unprefixed files
 
-# TEST_TARGET=		buildbottest # that's the --slow-ci with more resources/longer timeouts
-TEST_TARGET=		test # that's the --fast-ci with tighter timeouts and using less resources
 # TEST_ARGS: test_gdb requires debug symbols for the test_gdb.test_pretty_print test, so skip it unless defined(WITH_DEBUG)
 TEST_ARGS=		TESTOPTS="-j${MAKE_JOBS_NUMBER} ${WITH_DEBUG:U-x test_gdb}"
 
@@ -55,7 +53,7 @@ PLIST_SUB=		ABI=${ABIFLAGS} \
 			XYZDOT=${DISTVERSION:C/[a-z].*//} \
 			OSMAJOR=${OSVERSION:C/([0-9]*)[0-9]{5}/\1/}		# For plat-freebsd* in pkg-plist. https://bugs.python.org/issue19554
 
-OPTIONS_DEFINE=		DEBUG IPV6 LIBMPDEC LTO NLS PYMALLOC
+OPTIONS_DEFINE=		DEBUG IPV6 LIBMPDEC LTO NLS PYMALLOC TEST
 OPTIONS_DEFAULT=	LIBMPDEC LTO PYMALLOC
 OPTIONS_EXCLUDE_powerpc64=	LTO
 OPTIONS_EXCLUDE_riscv64=	LTO
@@ -83,6 +81,8 @@ LIBMPDEC_LIB_DEPENDS=	libmpdec.so:math/mpdecimal
 
 LTO_CONFIGURE_ON=	--with-lto=full
 
+TEST_CONFIGURE_ENABLE=	test-modules
+
 # Use CPPFLAGS over CFLAGS due to -I ordering, causing elementtree and pyexpat
 # to break in Python 2.7, or preprocessor complaints in Python >= 3.3
 # Upstream Issue: https://bugs.python.org/issue6299
@@ -98,6 +98,11 @@ PYMALLOC_CONFIGURE_WITH=	pymalloc
 
 .if ${PORT_OPTIONS:MDEBUG}
 ABIFLAGS:=	d${ABIFLAGS}
+.endif
+
+.if ${PORT_OPTIONS:MTEST}
+# TEST_TARGET=	buildbottest # that's the --slow-ci with more resources/longer timeouts
+TEST_TARGET=	test # that's the --fast-ci with tighter timeouts and using less resources
 .endif
 
 .if !empty(ABIFLAGS)
