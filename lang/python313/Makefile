@@ -30,10 +30,33 @@ SHEBANG_FILES=	Lib/test/archivetestdata/exe_with_z64 \
 		Lib/test/archivetestdata/header.sh
 
 DISABLED_EXTENSIONS=	_sqlite3 _tkinter _gdbm
+
+# Never installed (see TEST_MODULES=no override below and post-install),
+# but we never pass --disable-test-modules either, so these stay buildable
+# and `make test` keeps exercising them; sharedinstall copies them
+# unconditionally once built, so they're dropped from the stage in
+# post-install instead.
+TEST_EXTENSIONS=	_ctypes_test _testbuffer _testcapi _testclinic \
+			_testclinic_limited _testexternalinspection \
+			_testimportmultiple _testinternalcapi _testlimitedcapi \
+			_testmultiphase _testsinglephase _xxtestfuzz \
+			xxlimited xxlimited_35 xxsubtype
+# Matches the %%PYTHON_BASESOABI%%%%ABI%% suffix used for these entries in
+# PLIST_SUB, reconstructed here since that's plist-substitution-only text,
+# not a real Makefile variable.
+TEST_MOD_SUFFIX=	${PYTHON_SOABI:S;${PYTHON_SUFFIX};${PYTHON_BASESUFFIX};}${THREADFLAG}${ABIFLAGS}
+
+# Some third-party test suites do `from test import support` as a
+# convenience helper, so keep the test-framework plumbing installed even
+# though the bulk of Lib/test (the actual test_*.py cases and their data)
+# never leaves the build jail; this mirrors Debian's packaging of CPython.
+# Negligible size.
+TEST_FRAMEWORK_DIRS=	support libregrtest
+TEST_FRAMEWORK_FILES=	__init__.py __main__.py regrtest.py
 CONFIGURE_ARGS+=	--enable-shared --without-ensurepip --with-system-expat
 CONFIGURE_ENV+=		OPT="" # Null out OPT to respect user CFLAGS and remove optimizations
 
-INSTALL_TARGET=		altinstall					# Don't want cloberring of unprefixed files
+INSTALL_TARGET=		altinstall TEST_MODULES=no				# Don't want cloberring of unprefixed files; skip installing Lib/test and idlelib/idle_test
 
 TEST_TARGET=		test
 TEST_ARGS=		TESTOPTS=-j${MAKE_JOBS_NUMBER}
@@ -161,6 +184,20 @@ post-install:
 	${RM} ${STAGEDIR}${PREFIX}/lib/libpython3.so						# Upstream Issue: https://bugs.python.org/issue17975
 .endif
 	${LN} -sf libpython${PYTHON_BASEVER}${THREADFLAG}${ABIFLAGS}.so.1.0 ${STAGEDIR}${PREFIX}/lib/libpython${PYTHON_BASEVER}${THREADFLAG}${ABIFLAGS}.so.1
+.for _mod in ${TEST_EXTENSIONS}
+	${RM} -f ${STAGEDIR}${PREFIX}/lib/python${PYTHON_BASEVER}${THREADFLAG}/lib-dynload/${_mod}${TEST_MOD_SUFFIX}.so
+.endfor
+	${MKDIR} ${STAGEDIR}${PREFIX}/lib/python${PYTHON_BASEVER}${THREADFLAG}/test
+.for _dir in ${TEST_FRAMEWORK_DIRS}
+	${CP} -R ${WRKSRC}/Lib/test/${_dir} ${STAGEDIR}${PREFIX}/lib/python${PYTHON_BASEVER}${THREADFLAG}/test/
+.endfor
+.for _file in ${TEST_FRAMEWORK_FILES}
+	${INSTALL_DATA} ${WRKSRC}/Lib/test/${_file} ${STAGEDIR}${PREFIX}/lib/python${PYTHON_BASEVER}${THREADFLAG}/test/
+.endfor
+	@${FIND} ${STAGEDIR}${PREFIX}/lib/python${PYTHON_BASEVER}${THREADFLAG}/test -name '__pycache__' -type d -exec ${RM} -rf {} +
+	@cd ${WRKSRC} && ${SETENV} LD_LIBRARY_PATH=${WRKSRC} ./python -E -m compileall -q -f \
+		-o 0 -o 1 -o 2 -d ${PREFIX}/lib/python${PYTHON_BASEVER}${THREADFLAG}/test \
+		${STAGEDIR}${PREFIX}/lib/python${PYTHON_BASEVER}${THREADFLAG}/test
 # This code block exists for the qemu-user enabled cross build environment.
 # When using this environment in poudriere, CC is not set to the default
 # of /usr/bin/cc and a cross-compile toolchain is used.  We need to hand
