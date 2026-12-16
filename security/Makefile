@@ -251,6 +251,7 @@
     SUBDIR += isal-kmod
     SUBDIR += ismtp
     SUBDIR += isnprober
+    SUBDIR += java-cacerts
     SUBDIR += john
     SUBDIR += kanidm
     SUBDIR += kbfsd

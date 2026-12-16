@@ -1,0 +1,2 @@
+Meta port to generate a CA certificate bundle for OpenJDK
+from the system-supplied CA certificate store.

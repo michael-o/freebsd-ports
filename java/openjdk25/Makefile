@@ -33,7 +33,8 @@ LIB_DEPENDS=	libasound.so:audio/alsa-lib \
 		liblcms2.so:graphics/lcms2 \
 		libpng.so:graphics/png
 
-RUN_DEPENDS=	javavm:java/javavmwrapper
+RUN_DEPENDS=	javavm:java/javavmwrapper \
+		${LOCALBASE}/etc/ssl/cacerts:security/java-cacerts
 
 # This port supports the following flavors:
 #

@@ -1,0 +1,4 @@
+#!/bin/sh
+echo "Generating %%LOCALBASE%%/etc/ssl/cacerts"
+certctl rehash
+%%LOCALBASE%%/sbin/mkcacerts

@@ -1,0 +1,19 @@
+# Post install script for OpenJDK
+#
+# Replace the bundled CA certificates with system supplied certs if they exist.
+#
+# SPDX-FileCopyrightText: (c) 2026 The FreeBSD Foundation
+# SPDX-FileCopyrightText: (c) 2026 Eilertsens Kodeknekkeri
+# SPDX-FileContributor: Harald Eilertsen <haraldei@anduin.net>
+#
+# SPDX-License-Identifier: BSD-2-clause
+#
+
+src="${PKG_PREFIX}/etc/ssl/cacerts"
+dst="${PKG_PREFIX}/openjdk25/lib/security/cacerts"
+
+if [ -f ${src} ]; then
+        echo "Adding symlink for system cacerts."
+        rm ${dst}
+        ln -s ${src} ${dst}
+fi
