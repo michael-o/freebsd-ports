@@ -1,0 +1,11 @@
+--- pyproject.toml.orig	2027-01-02 15:05:44 UTC
++++ pyproject.toml
+@@ -31,7 +31,7 @@ dependencies = [
+     # bakes gencode that fails sproc import with
+     # VersionError: gencode 7.x runtime 6.33.5. Cap here so conda recipe run
+     # deps stay in lockstep (validate_deps_sync.py) and pip cannot pull 7.x.
+-    "protobuf>=6.32.1,<7",
++    "protobuf>=6.32.1,<8",
+     "pytz",
+     "tomlkit>=0.13",
+ ]
